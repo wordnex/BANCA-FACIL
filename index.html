@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cooperativa San Joaquín R.L.</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="description" content="App de banca digital de la Cooperativa San Joaquín R.L.">
+    <meta name="theme-color" content="#11104B">
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Apple PWA -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Coop San Joaquín">
+    
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen active">
+        <div class="login-container">
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-handshake"></i>
+                    <h1>Cooperativa San Joaquín R.L.</h1>
+                </div>
+            </div>
+            
+            <div class="login-form">
+                <h2>Bienvenido</h2>
+                <p>Ingresa a tu cuenta</p>
+                
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="username" placeholder="Usuario" required>
+                </div>
+                
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" placeholder="Contraseña" required>
+                </div>
+                
+                <button class="btn-primary" onclick="showDashboard()">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Ingresar
+                </button>
+                
+                <div class="login-footer">
+                    <a href="#">¿Olvidaste tu contraseña?</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboard-screen" class="screen">
+        <header class="app-header">
+            <div class="header-content">
+                <div class="user-greeting">
+                    <h3>¡Hola, María!</h3>
+                    <p>Cooperativa San Joaquín</p>
+                </div>
+                <div class="header-actions">
+                    <i class="fas fa-bell notification-icon"></i>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-content">
+            <!-- Balance Card -->
+            <div class="balance-card">
+                <div class="balance-header">
+                    <span>Saldo disponible</span>
+                    <i class="fas fa-eye toggle-balance"></i>
+                </div>
+                <div class="balance-amount">
+                    <h2>Bs 2,450,000</h2>
+                    <span class="currency">VES</span>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h4>Acciones rápidas</h4>
+                <div class="actions-grid">
+                    <div class="action-item" onclick="showTransfer()">
+                        <div class="action-icon transfer">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <span>Transferir</span>
+                    </div>
+                    
+                    <div class="action-item" onclick="showPayments()">
+                        <div class="action-icon payments">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                        <span>Pagar servicios</span>
+                    </div>
+                    
+                    <div class="action-item" onclick="showQRPayment()">
+                        <div class="action-icon qr-payment">
+                            <i class="fas fa-qrcode"></i>
+                        </div>
+                        <span>Pagar por QR</span>
+                    </div>
+                    
+                    <div class="action-item" onclick="showStatements()">
+                        <div class="action-icon statements">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <span>Extractos</span>
+                    </div>
+                    
+                    <div class="action-item" onclick="showCredit()">
+                        <div class="action-icon credit">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <span>Solicitar crédito</span>
+                    </div>
+                    
+                    <div class="action-item" onclick="showSavings()">
+                        <div class="action-icon savings">
+                            <i class="fas fa-piggy-bank"></i>
+                        </div>
+                        <span>Ahorros</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Transactions -->
+            <div class="recent-transactions">
+                <h4>Movimientos recientes</h4>
+                <div class="transaction-list">
+                    <div class="transaction-item">
+                        <div class="transaction-icon income">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        <div class="transaction-details">
+                            <span class="transaction-desc">Depósito nómina</span>
+                            <span class="transaction-date">Hoy, 10:30 AM</span>
+                        </div>
+                        <span class="transaction-amount positive">+Bs 1,200,000</span>
+                    </div>
+                    
+                    <div class="transaction-item">
+                        <div class="transaction-icon outcome">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                        <div class="transaction-details">
+                            <span class="transaction-desc">Pago servicios públicos</span>
+                            <span class="transaction-date">Ayer, 3:45 PM</span>
+                        </div>
+                        <span class="transaction-amount negative">-Bs 180,500</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" onclick="showScreen('dashboard-screen')">
+                <i class="fas fa-home"></i>
+                <span>Inicio</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('payments-screen')">
+                <i class="fas fa-credit-card"></i>
+                <span>Pagos</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('chat-screen')">
+                <i class="fas fa-robot"></i>
+                <span>Chat IA</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('profile-screen')">
+                <i class="fas fa-user"></i>
+                <span>Perfil</span>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Chat IA Screen -->
+    <div id="chat-screen" class="screen">
+        <header class="chat-header">
+            <div class="chat-header-content">
+                <i class="fas fa-arrow-left back-btn" onclick="showScreen('dashboard-screen')"></i>
+                <div class="chat-title">
+                    <h3>Asistente IA</h3>
+                    <span class="online-status">En línea</span>
+                </div>
+                <i class="fas fa-robot chat-avatar"></i>
+            </div>
+        </header>
+
+        <div class="chat-container">
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <p>¡Hola María! Soy tu asistente virtual de la Cooperativa San Joaquín R.L. ¿En qué puedo ayudarte hoy?</p>
+                        <span class="message-time">10:30 AM</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-input-container">
+                <div class="chat-input">
+                    <input type="text" id="messageInput" placeholder="Escribe tu mensaje...">
+                    <button class="send-btn" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <div class="nav-item" onclick="showScreen('dashboard-screen')">
+                <i class="fas fa-home"></i>
+                <span>Inicio</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('payments-screen')">
+                <i class="fas fa-credit-card"></i>
+                <span>Pagos</span>
+            </div>
+            <div class="nav-item active" onclick="showScreen('chat-screen')">
+                <i class="fas fa-robot"></i>
+                <span>Chat IA</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('profile-screen')">
+                <i class="fas fa-user"></i>
+                <span>Perfil</span>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Payments Screen -->
+    <div id="payments-screen" class="screen">
+        <header class="app-header">
+            <div class="header-content">
+                <i class="fas fa-arrow-left back-btn" onclick="showScreen('dashboard-screen')"></i>
+                <h3>Pagos y Servicios</h3>
+            </div>
+        </header>
+
+        <main class="payments-content">
+            <div class="payment-categories">
+                <div class="category-item">
+                    <div class="category-icon utilities">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <span>Servicios públicos</span>
+                </div>
+                
+                <div class="category-item">
+                    <div class="category-icon telecom">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <span>Telefonía</span>
+                </div>
+                
+                <div class="category-item">
+                    <div class="category-icon education">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <span>Educación</span>
+                </div>
+                
+                <div class="category-item">
+                    <div class="category-icon insurance">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <span>Seguros</span>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <div class="nav-item" onclick="showScreen('dashboard-screen')">
+                <i class="fas fa-home"></i>
+                <span>Inicio</span>
+            </div>
+            <div class="nav-item active" onclick="showScreen('payments-screen')">
+                <i class="fas fa-credit-card"></i>
+                <span>Pagos</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('chat-screen')">
+                <i class="fas fa-robot"></i>
+                <span>Chat IA</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('profile-screen')">
+                <i class="fas fa-user"></i>
+                <span>Perfil</span>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Profile Screen -->
+    <div id="profile-screen" class="screen">
+        <header class="app-header">
+            <div class="header-content">
+                <i class="fas fa-arrow-left back-btn" onclick="showScreen('dashboard-screen')"></i>
+                <h3>Mi Perfil</h3>
+            </div>
+        </header>
+
+        <main class="profile-content">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <h3>María González</h3>
+                <p>Socia desde 2020</p>
+            </div>
+
+            <div class="profile-menu">
+                <div class="menu-item">
+                    <i class="fas fa-user-edit"></i>
+                    <span>Editar perfil</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                
+                <div class="menu-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Configuración</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                
+                <div class="menu-item">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Ayuda</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                
+                <div class="menu-item logout" onclick="showScreen('login-screen')">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Cerrar sesión</span>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <div class="nav-item" onclick="showScreen('dashboard-screen')">
+                <i class="fas fa-home"></i>
+                <span>Inicio</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('payments-screen')">
+                <i class="fas fa-credit-card"></i>
+                <span>Pagos</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('chat-screen')">
+                <i class="fas fa-robot"></i>
+                <span>Chat IA</span>
+            </div>
+            <div class="nav-item active" onclick="showScreen('profile-screen')">
+                <i class="fas fa-user"></i>
+                <span>Perfil</span>
+            </div>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

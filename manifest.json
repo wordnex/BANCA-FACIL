@@ -1,0 +1,22 @@
+{
+  "name": "Cooperativa San Joaquín R.L.",
+  "short_name": "CoopSanJoaquin",
+  "description": "App de banca digital de la Cooperativa San Joaquín R.L.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#11104B",
+  "theme_color": "#11104B",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png", 
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
